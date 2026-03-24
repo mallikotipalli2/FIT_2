@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme Variables ─────────────────────────────────────────────────────── */
+/* Light mode = default | .dark class = dark mode                            */
+/* NO pure black / NO pure white — intentional off-tones for eye comfort     */
+
+:root {
+  --color-bg-primary: #edeef1;
+  --color-bg-surface: #f5f5f7;
+  --color-bg-elevated: #e4e5ea;
+  --color-bg-overlay: #d8d9df;
+  --color-fg-primary: #111118;
+  --color-fg-secondary: #4e4e5e;
+  --color-fg-muted: #8a8a9a;
+  --color-border: #d2d3da;
+  --color-border-subtle: #dddee4;
+  --color-card-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  color-scheme: light;
+}
+
+.dark {
+  --color-bg-primary: #0e0e11;
+  --color-bg-surface: #1a1a1f;
+  --color-bg-elevated: #26262c;
+  --color-bg-overlay: #38383f;
+  --color-fg-primary: #eaeaed;
+  --color-fg-secondary: #8e8e9e;
+  --color-fg-muted: #5a5a68;
+  --color-border: #2a2a32;
+  --color-border-subtle: #222228;
+  --color-card-shadow: 0 0 0 0 transparent;
+  color-scheme: dark;
+}
+
+/* ─── Smooth theme transition ─────────────────────────────────────────────── */
+
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 200ms ease, color 200ms ease,
+    border-color 200ms ease, box-shadow 200ms ease !important;
+}
+
+/* ─── Base Reset ──────────────────────────────────────────────────────────── */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--color-bg-primary);
+}
+
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-fg-primary);
+  overscroll-behavior-y: contain;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── PWA standalone tweaks ───────────────────────────────────────────────── */
+
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-bg-overlay);
+  border-radius: 4px;
+}
+
+/* ─── Number input arrows removal ─────────────────────────────────────────── */
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* ─── Selection ───────────────────────────────────────────────────────────── */
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.3);
+  color: var(--color-fg-primary);
+}
